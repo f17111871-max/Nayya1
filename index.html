@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Surat Resep dari Klinik Hati Sehat</title>
+<meta name="claude:search" content="Halaman surat pop-up interaktif bertema kedokteran. Pengunjung mengetuk amplop berbentuk kotak P3K, lalu surat berbentuk resep dokter muncul dengan animasi dan konfeti pil. Tampilannya ceria dengan warna mint dan koral. Mirip kartu ucapan digital atau surat cinta online.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700&display=swap">
+<style>
+:root{
+  --bg:#d9f4ec;--bg2:#bfeadd;--paper:#fffdf8;--ink:#12324a;--soft:#4b6b7e;
+  --coral:#ff5d73;--teal:#1fb5a3;--teal-d:#168f81;--sun:#ffc94d;--line:#cfe6e0;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0e2a2f;--bg2:#143940;--paper:#183840;--ink:#e6f6f2;--soft:#a7c6c0;--line:#2a5560;--teal:#27c4b1;--teal-d:#1c9b8c;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0e2a2f;--bg2:#143940;--paper:#183840;--ink:#e6f6f2;--soft:#a7c6c0;--line:#2a5560;--teal:#27c4b1;--teal-d:#1c9b8c;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:'Nunito',system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1,h2,.fred{font-family:'Fredoka','Trebuchet MS',sans-serif}
+.stage{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px 20px;position:relative;text-align:center}
+.bgdeco{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.bgdeco span{position:absolute;font-size:28px;opacity:.55;animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-16px) rotate(12deg)}}
+.ecg{width:min(88vw,420px);height:54px}
+.ecg path{fill:none;stroke:var(--coral);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:420;stroke-dashoffset:420;animation:beat 2.4s linear infinite}
+@keyframes beat{to{stroke-dashoffset:-420}}
+h1{margin:0;font-size:clamp(28px,7vw,40px);font-weight:600;line-height:1.15}
+.sub{margin:6px 0 0;color:var(--soft);max-width:30ch}
+/* amplop */
+.env{position:relative;width:min(78vw,320px);aspect-ratio:4/3;perspective:900px;cursor:pointer;border:0;background:none;padding:0;animation:wobble 3s ease-in-out infinite}
+.env.open{animation:none}
+@keyframes wobble{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) translateY(-6px)}}
+.env .back{position:absolute;inset:0;background:var(--teal-d);border-radius:16px}
+.peek{position:absolute;left:8%;right:8%;top:10%;height:78%;background:var(--paper);border-radius:8px;z-index:2;transition:transform .7s .3s cubic-bezier(.3,1.6,.5,1);padding:14px;display:flex;align-items:flex-start;justify-content:center}
+.peek i{display:block;width:100%;height:8px;border-radius:4px;background:var(--line);box-shadow:0 18px 0 var(--line),0 36px 0 var(--line)}
+.env.open .peek{transform:translateY(-52%)}
+.pocket{position:absolute;inset:0;z-index:3;border-radius:16px;background:var(--teal);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.flap{position:absolute;left:0;top:0;width:100%;height:56%;background:#2bd0bc;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s cubic-bezier(.5,0,.3,1);z-index:4;border-radius:16px 16px 0 0}
+.env.open .flap{transform:rotateX(180deg);z-index:1}
+.seal{position:absolute;left:50%;top:44%;width:46px;height:46px;margin:-23px;border-radius:50%;background:var(--coral);z-index:5;transition:opacity .3s,transform .3s;box-shadow:0 3px 0 #d63f57}
+.seal::before,.seal::after{content:"";position:absolute;background:#fff;border-radius:3px;left:50%;top:50%;transform:translate(-50%,-50%)}
+.seal::before{width:22px;height:7px}.seal::after{width:7px;height:22px}
+.env.open .seal{opacity:0;transform:scale(.3)}
+.btn{font-family:'Fredoka',sans-serif;font-weight:600;font-size:18px;border:0;cursor:pointer;color:#fff;padding:14px 30px;border-radius:999px;background:linear-gradient(90deg,var(--coral) 50%,var(--sun) 50%);color:var(--ink);box-shadow:0 5px 0 rgba(0,0,0,.18);position:relative;transition:transform .15s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.btn span{background:var(--paper);padding:2px 10px;border-radius:999px;color:var(--ink)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+/* popup */
+.overlay{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:calc(16px + env(safe-area-inset-top,0px)) 14px calc(16px + env(safe-area-inset-bottom,0px));background:rgba(10,40,48,.6);backdrop-filter:blur(4px)}
+.overlay.show{display:flex}
+.rx{width:min(100%,430px);max-height:100%;overflow-y:auto;background:var(--paper);border-radius:22px;border:3px solid var(--teal);position:relative;padding:22px 22px 26px;animation:pop .6s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pop{from{transform:scale(.4) translateY(120px) rotate(-6deg);opacity:0}}
+.rx::before{content:"";position:absolute;inset:0 0 auto;height:10px;border-radius:19px 19px 0 0;background:repeating-linear-gradient(135deg,var(--coral) 0 14px,var(--paper) 14px 28px)}
+.head{display:flex;align-items:center;gap:12px;margin-top:8px;padding-bottom:12px;border-bottom:2px dashed var(--line)}
+.logo{flex:none;width:46px;height:46px;border-radius:14px;background:var(--coral);position:relative}
+.logo::before,.logo::after{content:"";position:absolute;background:#fff;border-radius:3px;left:50%;top:50%;transform:translate(-50%,-50%)}
+.logo::before{width:26px;height:8px}.logo::after{width:8px;height:26px}
+.head h2{margin:0;font-size:20px}.head p{margin:0;font-size:13px;color:var(--soft)}
+.rxsym{font-family:'Fredoka',sans-serif;font-size:54px;color:var(--teal);line-height:1;margin:14px 0 4px}
+.fields{display:grid;gap:6px;font-size:15px}
+.fields b{font-weight:700}
+.fields div{border-bottom:1px solid var(--line);padding-bottom:5px}
+.list{list-style:none;margin:14px 0;padding:0;display:grid;gap:10px}
+.list li{display:flex;gap:10px;align-items:flex-start;background:var(--bg);padding:10px 12px;border-radius:14px;line-height:1.4;font-size:15px}
+.list label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;width:100%}
+.list input{accent-color:var(--coral);width:20px;height:20px;margin-top:2px;flex:none}
+.list input:checked+span{text-decoration:line-through;text-decoration-color:var(--coral);opacity:.65}
+.note{font-size:15px;line-height:1.6;margin:12px 0;white-space:pre-line}
+.sign{display:flex;justify-content:flex-end;margin-top:10px}
+.sign div{text-align:center;font-size:14px;color:var(--soft)}
+.sign em{display:block;font-family:'Fredoka',sans-serif;font-style:normal;font-size:24px;color:var(--ink);transform:rotate(-4deg)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.ghost{font-family:'Fredoka',sans-serif;font-weight:600;font-size:16px;background:none;color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:10px 20px;cursor:pointer}
+.chip{position:fixed;top:-40px;z-index:30;font-size:26px;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<main class="stage">
+  <div class="bgdeco" aria-hidden="true">
+    <span style="left:8%;top:12%">💊</span><span style="left:82%;top:10%;animation-delay:-2s">🩺</span>
+    <span style="left:12%;top:72%;animation-delay:-4s">💉</span><span style="left:80%;top:76%;animation-delay:-1s">🧬</span>
+    <span style="left:46%;top:90%;animation-delay:-3s">❤️</span><span style="left:90%;top:42%;animation-delay:-5s">🦷</span>
+  </div>
+  <svg class="ecg" viewBox="0 0 420 54" aria-hidden="true"><path d="M0 28H110L128 8L150 48L166 18L176 28H420"/></svg>
+  <div>
+    <h1>Ada surat untukmu</h1>
+    <p class="sub">Resep khusus buat dokter hebat dari Klinik Hati Sehat. Ketuk amplopnya.</p>
+  </div>
+  <button class="env" id="env" aria-label="Buka amplop surat">
+    <div class="back"></div><div class="peek"><i></i></div><div class="pocket"></div><div class="flap"></div><div class="seal"></div>
+  </button>
+  <button class="btn" id="openBtn"><span>Buka</span> suratnya</button>
+</main>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="ttl">
+  <article class="rx">
+    <div class="head">
+      <div class="logo" aria-hidden="true"></div>
+      <div><h2 id="ttl">Klinik Hati Sehat</h2><p>Merawat dokter yang selalu merawat orang lain</p></div>
+    </div>
+    <div class="rxsym">Rx</div>
+    <div class="fields">
+      <div><b id="fName"></b></div>
+      <div><b>Diagnosa:</b> <span id="fDiag"></span></div>
+      <div><b>Tanggal:</b> <span id="fDate"></span></div>
+    </div>
+    <ul class="list" id="meds"></ul>
+    <p class="note" id="fNote"></p>
+    <div class="sign"><div>Salam sehat,<em id="fDoc"></em>pendukung nomor satu</div></div>
+    <div class="actions">
+      <button class="btn" id="takeBtn"><span>Siap</span> minum obat</button>
+      <button class="ghost" id="closeBtn">Tutup surat</button>
+    </div>
+  </article>
+</div>
+
+<script>
+// Ubah isi surat di sini
+var LETTER = {
+  name: "dr. Nayya",
+  date: "17 December 2026",
+  diag: "doctor's burnout syndrome, ditandai dengan kalimat berulang “aku gamau jadi dokter” meskipun sudah terlanjur jalan sejauh ini.",
+  doc: "Pacarmu",
+  meds: [
+    "Dilarang menyerah sebelum gelar dokter berhasil diamankan.",
+    "Konsumsi kasih sayang tanpa batas waktu dan tanpa resep dokter.",
+    "Jika merasa ingin resign dari kedokteran, segera hubungi pacar.",
+    "Wajib percaya bahwa dirinya lebih pintar daripada yang dia pikirkan.",
+    "Dilarang terlalu sering begadang, kecuali sedang memikirkan betapa beruntungnya punya aku."
+  ],
+  note: "good luucckkk my future doctor yang suka bilang gamau jadi dokter WKWKWK. semangat ujiannya yaaa sayanggg i know it's not always easy, and i know you've been through a lot. but look at you, you're still here, still trying kamu kereenn bangeett sayangg. do your best, don't stress too much, whatever happens, i'll always be proud of you. love youu  muchhh moree ❤️\n\nsejauh ini tidak berbahaya berpotensi sembuh setelah ujian selesai, mendapat pelukan, serta asupan kasih sayang dari pasangan secara rutin. im so proud of you sayangg, take it easy  yaa kamu ga sendirian aku selalu di sinii 🍅❤️"
+};
+
+var env = document.getElementById('env'), ov = document.getElementById('overlay'), timer;
+document.getElementById('fName').textContent = LETTER.name;
+document.getElementById('fDiag').textContent = LETTER.diag;
+document.getElementById('fNote').textContent = LETTER.note;
+document.getElementById('fDoc').textContent = LETTER.doc;
+document.getElementById('fDate').textContent = LETTER.date;
+document.getElementById('meds').innerHTML = LETTER.meds.map(function(m,i){
+  return '<li><label><input type="checkbox"><span></span></label></li>';
+}).join('');
+Array.prototype.forEach.call(document.querySelectorAll('#meds span'), function(s,i){ s.textContent = LETTER.meds[i]; });
+
+function confetti(){
+  var set = ['💊','➕','💉','❤️','🩹','✨'];
+  for (var i=0;i<28;i++){
+    var c = document.createElement('span');
+    c.className = 'chip';
+    c.textContent = set[i % set.length];
+    c.style.left = Math.random()*100 + 'vw';
+    c.style.animationDuration = (2 + Math.random()*2.2) + 's';
+    c.style.animationDelay = (Math.random()*.6) + 's';
+    document.body.appendChild(c);
+    setTimeout(function(el){ el.remove(); }, 5200, c);
+  }
+}
+function openLetter(){
+  if (env.classList.contains('open')) return;
+  env.classList.add('open');
+  timer = setTimeout(function(){ ov.classList.add('show'); confetti(); document.getElementById('closeBtn').focus(); }, 950);
+}
+function closeLetter(){
+  clearTimeout(timer);
+  ov.classList.remove('show');
+  env.classList.remove('open');
+}
+env.addEventListener('click', openLetter);
+document.getElementById('openBtn').addEventListener('click', openLetter);
+document.getElementById('closeBtn').addEventListener('click', closeLetter);
+document.getElementById('takeBtn').addEventListener('click', confetti);
+ov.addEventListener('click', function(e){ if (e.target === ov) closeLetter(); });
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLetter(); });
+</script>
+</body>
+</html>
